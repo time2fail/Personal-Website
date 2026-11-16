@@ -346,8 +346,18 @@ excerpt_separator: ""
   .site-bar a { color: var(--ink-2, #5c4636); text-decoration: none; }
   .site-bar a:hover, .site-bar a:focus-visible { color: var(--konyak, #9a4a2e); }
   .site-bar .site-mark { color: var(--ink, #2b1d16); font-weight: 600; letter-spacing: .08em; }
+
+  /* Yazar satırı ve yazar kutusu (tools/yazi-ekle.py ekler) */
+  .meta .yazar { color: var(--ink, #2b1d16); font-weight: 600; text-decoration: none; }
+  .meta .yazar:hover, .meta .yazar:focus-visible { color: var(--konyak, #9a4a2e); text-decoration: underline; }
+  .yazar-kutusu { max-width: var(--text, 45rem); margin: 3.25rem 0 2.5rem; padding: 1.15rem 1.25rem 1.05rem; background: var(--paper, #fbf7f0); border: 1px solid var(--line, #dccbb0); border-left: 4px solid var(--konyak, #9a4a2e); }
+  .yazar-kutusu .yazar-etiket { margin: 0 0 .2rem; font-family: var(--font-sans, system-ui, sans-serif); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--konyak, #9a4a2e); }
+  .yazar-kutusu .yazar-ad { margin: 0 0 .35rem; font-family: var(--font-serif, Georgia, serif); font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+  .yazar-kutusu .yazar-ad a { color: var(--ink, #2b1d16); text-decoration: none; }
+  .yazar-kutusu .yazar-ad a:hover, .yazar-kutusu .yazar-ad a:focus-visible { color: var(--konyak, #9a4a2e); }
+  .yazar-kutusu .yazar-linkler { margin: 0; font-family: var(--font-sans, system-ui, sans-serif); font-size: .86rem; }
+  .yazar-kutusu .yazar-linkler a { color: var(--lacivert, #1f3a5f); font-weight: 600; }
 </style>
-<link rel="stylesheet" href="/assets/halletik-pg/kutu.css">
 </head>
 <body>
 
@@ -366,7 +376,7 @@ excerpt_separator: ""
     <div class="kicker">Ekonomi · Gündem</div>
     <h1>Paraguay'da bir banka battı, cumhurbaşkanı gitti</h1>
     <p class="dek">Paraguaylıların neredeyse yarısının parası Ueno Bank'taydı. Merkez Bankası 2 Kasım'da bankaya el koydu. Dört gün sonra Senato, bankanın ana şirketinde yıllarca hissedar olan Cumhurbaşkanı Santiago Peña'yı görevden aldı. Peña aynı akşam evinde gözaltına alındı.</p>
-    <div class="meta">7 Kasım 2026 · 7 dk okuma · 14 kaynak</div>
+    <div class="meta"><a class="yazar" href="/" rel="author">Utku Cengiz Acar</a> · 7 Kasım 2026 · 7 dk okuma · 14 kaynak</div>
 
     <figure class="clipping">
       <div class="sheet">
@@ -414,8 +424,6 @@ excerpt_separator: ""
 
     <p>Aynı oran Türkiye'ye uygulansa kabaca 40 milyon kişi eder.</p>
   </section>
-<div id="halletik-pg-yer"></div>
-
 
   <section aria-labelledby="s2">
     <h2 id="s2">Yasal sınırın yarısının altında</h2>
@@ -611,6 +619,12 @@ excerpt_separator: ""
     <p>Pedro Alliana, dönemin sonu olan Ağustos 2028'e kadar görevde kalacak.<a class="ref" href="#k5">5</a></p>
   </section>
 
+
+  <aside class="yazar-kutusu" aria-label="Yazar hakkında">
+  <p class="yazar-etiket">Yazan</p>
+  <p class="yazar-ad"><a href="/" rel="author">Utku Cengiz Acar</a></p>
+  <p class="yazar-linkler"><a href="https://www.linkedin.com/in/utkucengizacar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/">Kişisel sayfa ve CV</a> · <a href="/blog/">Tüm yazılar</a></p>
+</aside>
 
   <section class="sources" aria-labelledby="src-h">
     <h2 id="src-h">Kaynaklar</h2>
@@ -813,7 +827,6 @@ excerpt_separator: ""
   checkAway();
 })();
 </script>
-<script src="/assets/halletik-pg/kutu.js" defer data-kaynak="https://www.halletik.com"></script>
 </body>
 </html>
 {% endraw %}

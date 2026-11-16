@@ -10,12 +10,16 @@ Kaynak dosyaya dokunmaz. Yaptıkları:
   - Sayfaya gömülü (base64) görselleri blog/assets/slug/ klasörüne ayrı dosya olarak çıkarır.
   - <head>'e canonical adres, paylaşım önizlemesi (og:image) ve RSS linki ekler.
   - En üste siteye dönüş şeridi koyar, alt bilgideki blog adını site linkleriyle değiştirir.
-  - Hallet İK P&G denemesi kutusunu ekler: ilk bölümden sonra bir yer tutucu, stil ve betik
-    (assets/halletik-pg/). Bilgisayarda kutu sağ sütunda, Sözlük'ün altında görünür.
+  - Meta satırının başına yazarın adını, kaynaklardan önce de yazar kutusunu (ad, LinkedIn,
+    ana sayfa ve tüm yazılar linki; tanıtım metni yok) ekler.
+  - --pg verilirse Hallet İK P&G denemesi kutusunu ekler: ilk bölümden sonra bir yer tutucu,
+    stil ve betik (assets/halletik-pg/). Bilgisayarda kutu sağ sütunda, Sözlük'ün altında görünür.
+    Kutu yalnızca işe alım ya da kariyerle ilgili yazılara konur; diğer yazılarda --pg verilmez.
   - Yazıda taslak kutusu (author-note / TASLAK) kalmışsa hiçbir şey yazmadan durur.
 
 --kapak: paylaşım önizlemesinde kullanılacak görsel. Görselin alt metninden bir kelime
          (ör. "Noboa") ya da sayfadaki sırası (1'den başlar). Varsayılan: ilk görsel.
+--pg:    Hallet İK P&G denemesi kutusunu ekler. Varsayılan: kutu yok.
 """
 import argparse
 import base64
@@ -36,6 +40,31 @@ SITE_BAR_CSS = """
   .site-bar a { color: var(--ink-2, #5c4636); text-decoration: none; }
   .site-bar a:hover, .site-bar a:focus-visible { color: var(--konyak, #9a4a2e); }
   .site-bar .site-mark { color: var(--ink, #2b1d16); font-weight: 600; letter-spacing: .08em; }
+
+  /* Yazar satırı ve yazar kutusu (tools/yazi-ekle.py ekler) */
+  .meta .yazar { color: var(--ink, #2b1d16); font-weight: 600; text-decoration: none; }
+  .meta .yazar:hover, .meta .yazar:focus-visible { color: var(--konyak, #9a4a2e); text-decoration: underline; }
+  .yazar-kutusu { max-width: var(--text, 45rem); margin: 3.25rem 0 2.5rem; padding: 1.15rem 1.25rem 1.05rem; background: var(--paper, #fbf7f0); border: 1px solid var(--line, #dccbb0); border-left: 4px solid var(--konyak, #9a4a2e); }
+  .yazar-kutusu .yazar-etiket { margin: 0 0 .2rem; font-family: var(--font-sans, system-ui, sans-serif); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--konyak, #9a4a2e); }
+  .yazar-kutusu .yazar-ad { margin: 0 0 .35rem; font-family: var(--font-serif, Georgia, serif); font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+  .yazar-kutusu .yazar-ad a { color: var(--ink, #2b1d16); text-decoration: none; }
+  .yazar-kutusu .yazar-ad a:hover, .yazar-kutusu .yazar-ad a:focus-visible { color: var(--konyak, #9a4a2e); }
+  .yazar-kutusu .yazar-linkler { margin: 0; font-family: var(--font-sans, system-ui, sans-serif); font-size: .86rem; }
+  .yazar-kutusu .yazar-linkler a { color: var(--lacivert, #1f3a5f); font-weight: 600; }
+"""
+
+# Yazar kutusu yalnızca ad ve bağlantılardan oluşur; tanıtım metni yok (Utku'nun isteği, 16 Kasım 2026).
+YAZAR_ADI = "Utku Cengiz Acar"
+YAZAR_LINKEDIN = "https://www.linkedin.com/in/utkucengizacar/"
+
+YAZAR_SATIRI = f'<a class="yazar" href="/" rel="author">{YAZAR_ADI}</a> · '
+
+YAZAR_KUTUSU = f"""
+<aside class="yazar-kutusu" aria-label="Yazar hakkında">
+  <p class="yazar-etiket">Yazan</p>
+  <p class="yazar-ad"><a href="/" rel="author">{YAZAR_ADI}</a></p>
+  <p class="yazar-linkler"><a href="{YAZAR_LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="/">Kişisel sayfa ve CV</a> · <a href="/blog/">Tüm yazılar</a></p>
+</aside>
 """
 
 SITE_BAR_HTML = """
@@ -80,6 +109,21 @@ def add_pg_box(s):
     return s
 
 
+def add_author(s):
+    """Yazar satırı meta satırının başına, yazar kutusu kaynaklar bölümünün önüne
+    (kaynaklar yoksa </main>'in önüne). Zaten varsa ikinci kez eklemez."""
+    if 'class="yazar-kutusu"' in s:
+        return s
+    if s.count('<div class="meta">') != 1:
+        fail('<div class="meta"> tam bir kez bulunmalı (yazar satırının yeri)')
+    s = s.replace('<div class="meta">', '<div class="meta">' + YAZAR_SATIRI, 1)
+    m = re.search(r'<section class="sources"', s)
+    at = m.start() if m else s.find("</main>")
+    if at < 0:
+        fail("kaynaklar bölümü ya da </main> bulunamadı (yazar kutusunun yeri)")
+    return s[:at] + YAZAR_KUTUSU.strip() + "\n\n  " + s[at:]
+
+
 def text_of(fragment):
     return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
 
@@ -95,6 +139,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("kaynak", help="bloglar/yazilar içindeki YYYY-AA-GG-kisa-baslik.html dosyası")
     ap.add_argument("--kapak", default="1", help="paylaşım görseli: alt metninden bir kelime ya da sırası (varsayılan: 1)")
+    ap.add_argument("--pg", action="store_true", help="Hallet İK P&G denemesi kutusunu ekle (yalnızca işe alım ya da kariyer yazıları)")
     args = ap.parse_args()
 
     src = Path(args.kaynak).expanduser()
@@ -216,7 +261,12 @@ def main():
 
     s = re.sub(r'(<footer>.*?<div class="col">)(.*?)(</div>)', footer, s, count=1, flags=re.S)
 
-    s = add_pg_box(s)
+    s = add_author(s)
+
+    if args.pg:
+        s = add_pg_box(s)
+    else:
+        s = s.replace(PG_BOX_SPOT, "")  # kaynakta yer tutucu kalmışsa boş kutu bırakmasın
 
     # Jekyll front matter; içerik {% raw %} içinde, Liquid dokunmasın
     fm = {
@@ -246,6 +296,7 @@ def main():
     print(f"Başlık:   {title}")
     print(f"Etiket:   {kicker} · {fm['okuma']} dk okuma · {fm['kaynak']} kaynak")
     print(f"Görseller: {len(images)} dosya → blog/assets/{slug}/ (kapak: {cover})")
+    print(f"P&G kutusu: {'var' if args.pg else 'yok'}")
     print(f"Sayfa boyutu: {before // 1024} KB → {after // 1024} KB")
 
 

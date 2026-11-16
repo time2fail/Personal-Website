@@ -190,6 +190,14 @@ excerpt_separator: ""
   #ring .arc { stroke-dasharray: 326.73; stroke-dashoffset: 326.73; transition: stroke-dashoffset 1.6s cubic-bezier(.6,.05,.3,1) .2s; }
   .is-visible #ring .arc { stroke-dashoffset: 33.65; }
 
+  /* Veri portresi: silik kareler sağdan sola belirir */
+  .pv-duzen { display: grid; grid-template-columns: minmax(0, 21rem) 1fr; gap: 1.75rem; align-items: center; }
+  .pv-kare { position: relative; width: 100%; }
+  .pv-kare img { display: block; width: 100%; height: auto; }
+  .pv-silik { position: absolute; inset: 0; clip-path: inset(0 0 0 100%); transition: clip-path 2.4s cubic-bezier(.6,.05,.3,1) .4s; }
+  figure.viz.is-visible .pv-silik { clip-path: inset(0 0 0 0); }
+  .pv-duzen .viz-sub { margin-bottom: .8rem; }
+
   /* Doğrulanan ve doğrulanmayan */
   .ayrim { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .ayrim h3 { font-family: var(--font-sans); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .4rem; padding-bottom: .45rem; border-bottom: 3px solid var(--grafik-lacivert); color: var(--grafik-lacivert); }
@@ -260,6 +268,8 @@ excerpt_separator: ""
     .ring-wrap { grid-template-columns: 1fr; }
     .ring-wrap svg { max-width: 8.5rem; }
     .ayrim { grid-template-columns: 1fr; }
+    .pv-duzen { grid-template-columns: 1fr; }
+    .pv-kare { width: 100%; max-width: 18rem; margin: 0 auto; }
     .doc-quote { font-size: 1.25rem; }
   }
 
@@ -273,6 +283,7 @@ excerpt_separator: ""
     #ring .arc { stroke-dashoffset: 33.65; }
     figure.photo .photo-img { clip-path: none; transform: none; }
     .kv-isaret { transform: rotate(-.35deg) scaleX(1); }
+    .pv-silik { clip-path: none; }
   }
 </style>
 <link rel="canonical" href="https://utkucengizacar.net/blog/jensen-huang-nvidia/">
@@ -525,6 +536,23 @@ excerpt_separator: ""
     <p>Nvidia'nın piyasa değeri 5 Ekim'de gün içinde 5,78 trilyon dolara çıkarak rekor kırdı.<a class="ref" href="#k21">21</a> 13 Kasım'da ise 4 trilyon doların altında kapandı.<a class="ref" href="#k5">5</a> Aradaki fark 1,78 trilyon doları aşıyor. Bu, şirketin değerinin <strong>yaklaşık üçte biri</strong>.</p>
 
     <figure class="viz">
+      <div class="pv-duzen">
+        <div class="pv-kare">
+          <img class="pv-taban" src="/blog/assets/jensen-huang-nvidia/gorsel-5.png" width="825" height="1130" loading="lazy" alt="Jensen Huang'ın binlerce küçük kareden oluşan portresi. Sağ taraftaki karelerin bir kısmı açık renkte.">
+          <img class="pv-silik" src="/blog/assets/jensen-huang-nvidia/gorsel-6.png" width="825" height="1130" alt="" aria-hidden="true">
+        </div>
+        <div>
+          <p class="viz-title">Portredeki karelerin üçte biri silindi</p>
+          <p class="viz-sub">Huang'ın portresi 4.418 kareden oluşuyor. Açık renge dönen 1.473 kare, Nvidia'nın 5 Ekim'deki rekorundan bu yana kaybettiği değerin payını gösteriyor: yaklaşık üçte bir.<a class="ref" href="#k21">21</a><a class="ref" href="#k5">5</a></p>
+          <div class="legend"><span><i style="background:var(--ink)"></i>Kalan değer</span><span><i style="background:var(--taba)"></i>Rekordan bu yana silinen</span></div>
+        </div>
+      </div>
+      <figcaption>Portre, Beyaz Saray'ın kamu malı bir fotoğrafından kodla üretildi. Her karenin büyüklüğü, fotoğrafın o bölgesinin koyuluğuna göre ayarlandı.
+        <span class="credit" style="display:block;margin-top:.15rem;font-size:.74rem">Kaynak fotoğraf: Daniel Torok, Beyaz Saray, 18 Kasım 2025 · Kamu malı · <a href="https://commons.wikimedia.org/wiki/File:Jen-Hsun_Huang_2025.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span>
+      </figcaption>
+    </figure>
+
+    <figure class="viz">
       <p class="viz-title">Nvidia'nın piyasa değeri Temmuz 2025 seviyesine geri döndü</p>
       <p class="viz-sub">Trilyon dolar, önemli eşikler</p>
       <div class="hbars">
@@ -602,6 +630,7 @@ excerpt_separator: ""
       <li>Kapak, Ulusal Bilim Madalyası töreni, 8 Ekim 2026: Daniel Torok, Beyaz Saray. ABD federal hükümeti çalışanının görev sırasında çektiği fotoğraf, kamu malı. <a href="https://commons.wikimedia.org/wiki/File:P20261008DT-1072_(55585483551).jpg" target="_blank" rel="noopener">Kaynak</a></li>
       <li>Huang ve Trump, Beyaz Saray, 30 Nisan 2025: Joyce N. Boghosian, Beyaz Saray. Kamu malı. <a href="https://commons.wikimedia.org/wiki/File:P20250430JB-0891.jpg" target="_blank" rel="noopener">Kaynak</a></li>
       <li>Pekin Havalimanı, 13 Mayıs 2026: Daniel Torok, Beyaz Saray. Kamu malı. <a href="https://commons.wikimedia.org/wiki/File:P20260513DT-0328_President_Donald_J._Trump_participates_in_an_arrival_ceremony_at_Beijing_International_Airport.jpg" target="_blank" rel="noopener">Kaynak</a></li>
+      <li>Veri portresi: Daniel Torok'un Beyaz Saray için çektiği fotoğraftan (18 Kasım 2025, kamu malı) kodla üretildi. <a href="https://commons.wikimedia.org/wiki/File:Jen-Hsun_Huang_2025.jpg" target="_blank" rel="noopener">Kaynak</a></li>
       <li>12 Kasım'daki duyuru kesiti: Nvidia Newsroom sayfasının ekran görüntüsü, kısa alıntı olarak. <a href="https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition" target="_blank" rel="noopener">Kaynak</a></li>
     </ul>
     <p class="note">Bu yazı 16 Kasım 2026 itibarıyla erişilebilen haberlere dayanıyor; gelişmeler sürüyor. Casusluk iddiası ve Huang'ın şirket çalışanlarıyla ilişkisine dair haberler doğrulanmamış iddialardır ve yazıda öyle aktarıldı. 13 Kasım'daki düşüşün yüzdesi, rekor değer ile 4 trilyon dolar eşiği karşılaştırılarak hesaplandı. Grafikler bu yazı için hazırlandı. Fotoğraflar ABD hükümeti eseri olduğu için kamu malı; Nvidia duyurusu kısa alıntı olarak kullanıldı.</p>

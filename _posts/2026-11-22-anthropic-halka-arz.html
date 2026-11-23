@@ -1,0 +1,655 @@
+---
+layout: "none"
+title: "Tarihin en büyük halka arzı: Anthropic 93,5 milyar dolar topladı"
+description: "Anthropic 19 Kasım'da Nasdaq'ta işlem görmeye başladı ve SpaceX'i geçerek tarihin en büyük halka arzını yaptı. Rakamlar, değerleme ve ilk hafta."
+kicker: "Yapay zeka · Ekonomi"
+okuma: 6
+kaynak: 13
+image: "/blog/assets/anthropic-halka-arz/gorsel-1.jpg"
+excerpt_separator: ""
+---
+{% raw %}<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarihin en büyük halka arzı: Anthropic 93,5 milyar dolar topladı · Utku Cengiz Acar</title>
+<meta name="description" content="Anthropic 19 Kasım'da Nasdaq'ta işlem görmeye başladı ve SpaceX'i geçerek tarihin en büyük halka arzını yaptı. Rakamlar, değerleme ve ilk hafta.">
+<meta property="og:title" content="Tarihin en büyük halka arzı: Anthropic 93,5 milyar dolar topladı">
+<meta property="og:description" content="Fiyatlama, paranın dökümü, tarihin en büyük on halka arzı ve hissenin ilk haftası.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    /* Palet A: taba, konyak, kahve, lacivert */
+    --bg: #f5efe4;
+    --paper: #fbf7f0;
+    --ink: #2b1d16;
+    --ink-2: #5c4636;
+    --muted: #74614f;
+    --line: #dccbb0;
+    --konyak: #9a4a2e;
+    --konyak-soft: #f3e3da;
+    --lacivert: #1f3a5f;
+    --lacivert-soft: #e3e8f0;
+    --grafik-lacivert: #2b5c9e;
+    --taba: #d6c09c;
+    --taba-soft: #e8dcc8;
+    --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-serif: 'Newsreader', Charter, 'Iowan Old Style', Georgia, serif;
+    --measure: 40rem;
+    --text: 45rem;
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  a { color: var(--lacivert); text-underline-offset: .18em; }
+  svg text { font-family: var(--font-sans); }
+
+  .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  .progress span { display: block; height: 100%; background: var(--konyak); transform-origin: 0 50%; transform: scaleX(0); }
+
+  /* Düzen: geniş ekranda metin solda, sözlük sağda */
+  .layout { max-width: var(--measure); margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 1040px) {
+    .layout {
+      max-width: none; padding-inline: max(16px, calc((100vw - 976px) / 4));
+      display: grid; grid-template-columns: minmax(0, 60rem) 17rem; column-gap: 4rem; justify-content: center;
+    }
+    .layout > .col { grid-column: 1; min-width: 0; }
+    header.hero .col > .dek,
+    main.col > .tldr,
+    main.col > section > :is(p, h2),
+    main.col > .sources { max-width: var(--text); }
+    .timeline > li > :is(.day, h3, p) { max-width: calc(var(--text) - 2rem); }
+  }
+
+  /* Sözlük paneli */
+  .gloss-panel { font-family: var(--font-sans); }
+  .gloss-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: .5rem; width: 100%; }
+  .gloss-toggle:focus-visible { outline: 2px solid var(--lacivert); outline-offset: 3px; }
+  .gloss-title { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--konyak); }
+  .gloss-count { font-size: .78rem; color: var(--muted); margin-left: auto; }
+  .chev { width: .8rem; height: .8rem; flex: none; color: var(--ink-2); transition: transform .3s ease; }
+  .gloss-panel.open .chev { transform: rotate(180deg); }
+  .gloss-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .gloss-panel.open .gloss-body { grid-template-rows: 1fr; }
+  .gloss-inner { min-height: 0; overflow: hidden; }
+  .gloss-list { margin: 0; padding-top: .5rem; }
+  .gloss-list div { border-top: 1px solid var(--line); padding: .65rem 0; }
+  .gloss-list dt { font-weight: 600; font-size: .9rem; color: var(--ink); }
+  .gloss-list dd { margin: .15rem 0 0; font-family: var(--font-serif); font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+  @media (min-width: 1040px) {
+    .gloss-panel {
+      grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: 4.5rem;
+      margin-top: 2.25rem; border-top: 4px solid var(--ink); padding-top: .8rem;
+      max-height: calc(100vh - 6rem); overflow-y: auto;
+    }
+  }
+  @media (max-width: 1039px) {
+    .gloss-panel {
+      position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(21rem, calc(100vw - 32px));
+      background: var(--paper); border: 1px solid var(--line); padding: .75rem .95rem;
+      box-shadow: 0 14px 34px -14px rgba(0,0,0,.38);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .gloss-panel:not(.open) { width: auto; background: var(--ink); border-color: var(--ink); border-radius: 999px; padding: .6rem 1rem; }
+    .gloss-panel:not(.open) .gloss-title, .gloss-panel:not(.open) .chev { color: #fff; }
+    .gloss-panel:not(.open) .gloss-count { display: none; }
+    .gloss-panel:not(.open) .gloss-toggle { width: auto; }
+    .gloss-panel:not(.open) .gloss-body { display: none; }
+    .gloss-panel.open .gloss-body { animation: gloss-rise .3s ease both; }
+    @keyframes gloss-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .gloss-panel.open .gloss-inner { overflow-y: auto; max-height: 55vh; }
+    .chev { transform: rotate(180deg); }
+    .gloss-panel.open .chev { transform: rotate(0deg); }
+    .gloss-panel.away { opacity: 0; transform: translateY(14px); pointer-events: none; }
+  }
+
+  /* Kapak */
+  header.hero { position: relative; padding: 3.25rem 0 1.5rem; border-bottom: 1px solid var(--line); }
+  header.hero::before { content: ''; position: absolute; inset: 0; background-image: var(--grain); opacity: .09; pointer-events: none; }
+  .kicker { font-family: var(--font-sans); font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--konyak); }
+  h1 {
+    font-family: var(--font-serif); font-weight: 800; letter-spacing: -.015em;
+    font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.04; margin: .7rem 0 1rem;
+  }
+  .dek { font-size: 1.32rem; line-height: 1.45; color: var(--ink-2); margin: 0 0 1.1rem; }
+  .meta { font-family: var(--font-sans); font-size: .85rem; color: var(--muted); }
+
+  .clipping { position: relative; margin: 2.2rem auto 0; max-width: 35rem; }
+  .clipping .sheet {
+    position: relative; background: #fff; padding: .6rem; transform: rotate(-1.2deg);
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 18px 40px -22px rgba(0,0,0,.45);
+    animation: settle 1s cubic-bezier(.2,.8,.2,1) .2s both;
+  }
+  .clipping .sheet::after { content: ''; position: absolute; inset: 0; background-image: var(--grain); opacity: .22; mix-blend-mode: multiply; pointer-events: none; }
+  .clipping img { display: block; width: 100%; height: auto; filter: contrast(1.06); }
+  .clipping svg { position: absolute; inset: .6rem; width: calc(100% - 1.2rem); height: calc(100% - 1.2rem); overflow: visible; }
+  .clipping .marker { fill: none; stroke: var(--konyak); stroke-width: 6; stroke-linecap: round; opacity: .9; stroke-dasharray: 460; stroke-dashoffset: 460; animation: draw .9s ease-out 1.2s forwards; }
+  .clipping figcaption { font-family: var(--font-sans); font-size: .82rem; color: var(--muted); margin-top: 1rem; text-align: center; line-height: 1.5; }
+  .clipping .credit { display: block; font-size: .74rem; margin-top: .15rem; }
+  @keyframes settle { from { transform: translateY(14px) rotate(-3deg); } to { transform: rotate(-1.2deg); } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  /* Gövde */
+  main section { margin: 3.25rem 0; }
+  h2 { font-family: var(--font-serif); font-weight: 800; letter-spacing: -.01em; font-size: clamp(1.55rem, 4.4vw, 2rem); line-height: 1.15; margin: 0 0 .9rem; }
+  p { margin: 0 0 1.05rem; }
+  /* Göz gezdirenler için kalın ifadeler: paragraf başına en fazla bir tane */
+  main p strong { font-weight: 700; color: var(--ink); }
+  a.ref {
+    font-family: var(--font-sans); font-size: .64rem; font-weight: 600; text-decoration: none;
+    color: var(--lacivert); background: var(--lacivert-soft); border-radius: 3px;
+    padding: .05rem .28rem; margin-left: .12rem; vertical-align: .4em; line-height: 1;
+  }
+  a.ref:hover { background: var(--lacivert); color: #fff; }
+
+  /* Özet */
+  .tldr { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--line); padding: 1rem 0 .4rem; margin: 2.25rem 0; }
+  .label { font-family: var(--font-sans); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--konyak); margin: 0 0 .7rem; }
+  .tldr ul { margin: 0; padding-left: 1.1rem; }
+  .tldr li { margin-bottom: .65rem; font-size: 1.1rem; line-height: 1.5; }
+  .tldr li::marker { color: var(--konyak); }
+
+  /* Şekiller */
+  figure.viz { margin: 2rem 0; padding: 1.1rem 0 .9rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .viz-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.02rem; line-height: 1.35; margin: 0 0 .2rem; }
+  .viz-sub { font-family: var(--font-sans); font-size: .84rem; color: var(--muted); margin: 0 0 1rem; line-height: 1.45; }
+  figcaption { font-family: var(--font-sans); font-size: .8rem; color: var(--muted); line-height: 1.45; margin-top: .9rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-family: var(--font-sans); font-size: .84rem; color: var(--ink-2); margin-top: .7rem; }
+  .legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin-right: .35rem; vertical-align: -.03rem; }
+
+  /* Yatay çubuklar */
+  .hbars { display: grid; gap: .85rem; margin-top: .4rem; }
+  .hbar-lbl { font-family: var(--font-sans); font-size: .85rem; color: var(--ink-2); display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .3rem; }
+  .hbar-lbl b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .hbar-lbl small { color: var(--muted); font-size: .78rem; }
+  .hbar-track { height: 1.6rem; background: var(--taba-soft); position: relative; }
+  .hbar-fill { position: absolute; inset: 0 auto 0 0; width: var(--w); min-width: 4px; background: var(--grafik-lacivert); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.4s cubic-bezier(.6,.05,.3,1) var(--d, 0s); }
+  .hbar-fill.hot { background: var(--konyak); }
+  .hbar-fill.soluk { background: var(--taba); }
+  .is-visible .hbar-fill { transform: scaleX(1); }
+  .multiplier { margin-top: 1rem; font-family: var(--font-serif); font-weight: 800; font-size: 2.2rem; color: var(--konyak); line-height: 1; }
+  .multiplier small { font-family: var(--font-sans); font-weight: 500; font-size: .9rem; color: var(--muted); margin-left: .35rem; }
+
+  /* Yığılmış çubuk: paranın dökümü */
+  .yigin { display: flex; height: 3rem; margin: .4rem 0 .9rem; background: var(--taba-soft); }
+  .yigin span { flex: 0 0 var(--w); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1s cubic-bezier(.6,.05,.3,1) var(--d, 0s); }
+  .is-visible .yigin span { transform: scaleX(1); }
+  .yigin-dokum { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-family: var(--font-sans); font-size: .9rem; color: var(--ink-2); }
+  .yigin-dokum li { display: grid; grid-template-columns: .8rem 1fr auto; gap: .6rem; align-items: baseline; }
+  .yigin-dokum i { width: .8rem; height: .8rem; border-radius: 2px; align-self: center; }
+  .yigin-dokum b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .yigin-dokum li.toplam { border-top: 1px solid var(--line); padding-top: .55rem; color: var(--ink); font-weight: 600; }
+
+  /* Gelir ve zarar: her dönem için iki çubuk, zarar çubuğu iki parçalı */
+  .finans { display: grid; gap: 1.1rem; margin-top: .4rem; }
+  .finans .donem { font-family: var(--font-sans); font-size: .85rem; font-weight: 600; color: var(--ink); margin-bottom: .3rem; }
+  .finans .satir { display: grid; grid-template-columns: 5.2rem 1fr 4.6rem; gap: .6rem; align-items: center; font-family: var(--font-sans); font-size: .8rem; color: var(--ink-2); margin-bottom: .25rem; }
+  .finans .satir b { color: var(--ink); font-weight: 600; text-align: right; white-space: nowrap; }
+  .finans .iz { display: flex; height: 1.1rem; background: var(--taba-soft); }
+  .finans .iz span { flex: 0 0 var(--w); min-width: 3px; transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.6,.05,.3,1) var(--d, 0s); }
+  .is-visible .finans .iz span { transform: scaleX(1); }
+
+  /* Kronoloji */
+  .timeline { list-style: none; margin: 1.25rem 0; padding: 0; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: .42rem; top: .6rem; bottom: .6rem; width: 1px; background: var(--line); }
+  .timeline > li { position: relative; padding-left: 2rem; margin-bottom: 1.6rem; }
+  .timeline > li::before { content: ''; position: absolute; left: 0; top: .45rem; width: .85rem; height: .85rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); }
+  .timeline > li.key::before { background: var(--konyak); border-color: var(--konyak); }
+  .timeline .day { font-family: var(--font-sans); font-size: .76rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--konyak); }
+  .timeline h3 { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; margin: .1rem 0 .3rem; line-height: 1.3; }
+  .timeline p { font-size: 1.08rem; line-height: 1.6; margin: 0; color: var(--ink-2); }
+
+  /* Fotoğraf */
+  figure.photo { margin: 2rem 0; }
+  figure.photo .frame { position: relative; overflow: hidden; background: #ebe1d0; }
+  figure.photo img { width: 100%; height: auto; display: block; }
+  figure.photo .photo-img { clip-path: inset(0 0 100% 0); transform: scale(1.04); transition: clip-path 1.1s cubic-bezier(.6,.05,.3,1), transform 1.6s ease; }
+  figure.photo.is-visible .photo-img { clip-path: inset(0 0 0 0); transform: none; }
+  figure.photo figcaption { margin-top: .6rem; font-size: .86rem; }
+  figure.photo .credit { display: block; margin-top: .15rem; font-size: .74rem; }
+
+  /* Kaynaklar */
+  .sources { border-top: 4px solid var(--ink); padding-top: 1.25rem; }
+  .sources h2 { font-size: 1.35rem; }
+  .sources ol, .sources ul { margin: 0; padding-left: 1.6rem; font-family: var(--font-sans); font-size: .86rem; line-height: 1.55; color: var(--ink-2); }
+  .sources li { margin-bottom: .5rem; padding-left: .2rem; scroll-margin-top: 2rem; }
+  .sources li:target { background: var(--lacivert-soft); }
+  .sources a { word-break: break-word; }
+  .note { font-family: var(--font-sans); font-size: .82rem; color: var(--muted); line-height: 1.5; margin-top: 1rem; }
+  footer { padding: 2rem 0 4rem; font-family: var(--font-sans); font-size: .82rem; color: var(--muted); }
+
+  /* Kaydırınca beliren öğeler */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  @media (max-width: 560px) {
+    body { font-size: 1.12rem; }
+    header.hero { padding-top: 2.4rem; }
+    .dek { font-size: 1.18rem; }
+    .hbar-lbl { font-size: .8rem; }
+    .finans .satir { grid-template-columns: 4.4rem 1fr 4.2rem; font-size: .76rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .clipping .sheet { transform: rotate(-1.2deg); opacity: 1; }
+    .clipping .marker { stroke-dashoffset: 0; }
+    .reveal { opacity: 1; transform: none; }
+    .hbar-fill, .yigin span, .finans .iz span { transform: scaleX(1); }
+    figure.photo .photo-img { clip-path: none; transform: none; }
+  }
+</style>
+<link rel="canonical" href="https://utkucengizacar.net/blog/anthropic-halka-arz/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:url" content="https://utkucengizacar.net/blog/anthropic-halka-arz/">
+<meta property="og:site_name" content="Utku Cengiz Acar">
+<meta property="article:published_time" content="2026-11-22T00:00:00+03:00">
+<meta property="article:author" content="https://utkucengizacar.net/">
+<link rel="alternate" type="application/atom+xml" title="Utku Cengiz Acar · Blog" href="/blog/feed.xml">
+<meta property="og:image" content="https://utkucengizacar.net/blog/assets/anthropic-halka-arz/gorsel-1.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="730">
+<meta property="og:image:alt" content="Anthropic'in 20 Kasım 2026 tarihli halka arz kapanış duyurusundan bir paragraf. İngilizce metinde brüt gelirin yaklaşık 93,5 milyar dolar olduğu yazıyor.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Tarihin en büyük halka arzı: Anthropic 93,5 milyar dolar topladı", "description": "Anthropic 19 Kasım'da Nasdaq'ta işlem görmeye başladı ve SpaceX'i geçerek tarihin en büyük halka arzını yaptı. Rakamlar, değerleme ve ilk hafta.", "datePublished": "2026-11-22T00:00:00+03:00", "dateModified": "2026-11-22T00:00:00+03:00", "inLanguage": "tr", "url": "https://utkucengizacar.net/blog/anthropic-halka-arz/", "mainEntityOfPage": "https://utkucengizacar.net/blog/anthropic-halka-arz/", "author": {"@type": "Person", "name": "Utku Cengiz Acar", "url": "https://utkucengizacar.net/"}, "image": "https://utkucengizacar.net/blog/assets/anthropic-halka-arz/gorsel-1.jpg", "articleSection": "Yapay zeka · Ekonomi"}</script>
+<style>
+  /* Siteye dönüş şeridi (tools/yazi-ekle.py ekler) */
+  .site-bar { border-bottom: 1px solid var(--line, #dccbb0); font-family: var(--font-sans, system-ui, sans-serif); font-size: .82rem; }
+  .site-bar .col { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0; }
+  .site-bar a { color: var(--ink-2, #5c4636); text-decoration: none; }
+  .site-bar a:hover, .site-bar a:focus-visible { color: var(--konyak, #9a4a2e); }
+  .site-bar .site-mark { color: var(--ink, #2b1d16); font-weight: 600; letter-spacing: .08em; }
+
+  /* Yazar satırı ve yazar kutusu (tools/yazi-ekle.py ekler) */
+  .meta .yazar { color: var(--ink, #2b1d16); font-weight: 600; text-decoration: none; }
+  .meta .yazar:hover, .meta .yazar:focus-visible { color: var(--konyak, #9a4a2e); text-decoration: underline; }
+  .yazar-kutusu { max-width: var(--text, 45rem); margin: 3.25rem 0 2.5rem; padding: 1.15rem 1.25rem 1.05rem; background: var(--paper, #fbf7f0); border: 1px solid var(--line, #dccbb0); border-left: 4px solid var(--konyak, #9a4a2e); }
+  .yazar-kutusu .yazar-etiket { margin: 0 0 .2rem; font-family: var(--font-sans, system-ui, sans-serif); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--konyak, #9a4a2e); }
+  .yazar-kutusu .yazar-ad { margin: 0 0 .35rem; font-family: var(--font-serif, Georgia, serif); font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+  .yazar-kutusu .yazar-ad a { color: var(--ink, #2b1d16); text-decoration: none; }
+  .yazar-kutusu .yazar-ad a:hover, .yazar-kutusu .yazar-ad a:focus-visible { color: var(--konyak, #9a4a2e); }
+  .yazar-kutusu .yazar-linkler { margin: 0; font-family: var(--font-sans, system-ui, sans-serif); font-size: .86rem; }
+  .yazar-kutusu .yazar-linkler a { color: var(--lacivert, #1f3a5f); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<nav class="site-bar" aria-label="Site">
+  <div class="layout"><div class="col">
+    <a class="site-mark" href="/">U.C.A.</a>
+    <a href="/blog/">Tüm yazılar</a>
+  </div></div>
+</nav>
+
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="hero">
+  <div class="layout"><div class="col">
+    <div class="kicker">Yapay zeka · Ekonomi</div>
+    <h1>Tarihin en büyük halka arzı: Anthropic 93,5&nbsp;milyar dolar topladı</h1>
+    <p class="dek">Claude adlı yapay zeka modellerini geliştiren Anthropic, 19 Kasım'da Nasdaq'ta işlem görmeye başladı. Halka arzda 93,5 milyar dolar topladı ve Haziran'daki SpaceX rekorunu geçti. Şirketin geliri hızla büyüyor ama hâlâ zarar ediyor. Hisse ilk gün %17 yükseldi; aynı hafta Nasdaq, 2020'den beri en kötü haftasını geçirdi.</p>
+    <div class="meta"><a class="yazar" href="/" rel="author">Utku Cengiz Acar</a> · 22 Kasım 2026 · 6 dk okuma · 13 kaynak</div>
+
+    <figure class="clipping">
+      <div class="sheet">
+        <img src="/blog/assets/anthropic-halka-arz/gorsel-1.jpg" width="960" height="730" alt="Anthropic'in 20 Kasım 2026 tarihli halka arz kapanış duyurusundan bir paragraf. İngilizce metinde brüt gelirin yaklaşık 93,5 milyar dolar olduğu yazıyor.">
+        <svg viewBox="0 0 960 730" preserveAspectRatio="none" aria-hidden="true">
+          <path class="marker" d="M253 538 C 340 531, 480 542, 664 532"/>
+        </svg>
+      </div>
+      <figcaption>Anthropic'in 20 Kasım tarihli kapanış duyurusu: halka arzın brüt geliri “approximately $93.5 billion” (yaklaşık 93,5 milyar dolar).
+        <span class="credit">Belge: Anthropic duyurusunun ekran görüntüsü, kısa alıntı olarak · <a href="https://www.anthropic.com/news/ipo-close" target="_blank" rel="noopener">Kaynak</a></span>
+      </figcaption>
+    </figure>
+  </div></div>
+</header>
+
+<div class="layout">
+<main class="col">
+
+  <aside class="tldr reveal" aria-labelledby="tldr-h">
+    <p class="label" id="tldr-h">30 saniyede</p>
+    <ul>
+      <li>Anthropic hisse başına 83 dolardan halka arz edildi ve 19 Kasım'da Nasdaq'ta ANT koduyla işlem görmeye başladı. Fiyat, 70-78 dolarlık aralığın üstünde belirlendi.<a class="ref" href="#k1">1</a><a class="ref" href="#k3">3</a></li>
+      <li>Ek satış opsiyonuyla birlikte 93,5 milyar dolar toplandı. Aynı fiyattan teknoloji şirketlerine yapılan 26 milyar dolarlık özel satışla toplam 119,5 milyar dolara çıkıyor.<a class="ref" href="#k2">2</a></li>
+      <li>Ana satış tutarı olan 81,3 milyar dolarla, Haziran'da 75 milyar dolar toplayan SpaceX'i geçerek tarihin en büyük halka arzı oldu.<a class="ref" href="#k3">3</a><a class="ref" href="#k6">6</a></li>
+      <li>İzahnameye göre gelir 2026'nın ilk dokuz ayında 33,2 milyar dolara çıktı, net zarar ise 104 milyar dolar oldu. Zararın 94,3 milyar doları, şirketin değeri yükseldikçe büyüyen bir muhasebe kalemi.<a class="ref" href="#k13">13</a></li>
+      <li>Hisse ilk gün %17 yükseldi, cuma günü 88,91 dolardan kapandı. Aynı hafta Nasdaq %10 düştü.<a class="ref" href="#k4">4</a><a class="ref" href="#k5">5</a></li>
+    </ul>
+  </aside>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1">Fiyat aralığın üstünde belirlendi</h2>
+    <p>Anthropic, 2021'de OpenAI'dan ayrılan yedi kişinin kurduğu, merkezi San Francisco'da olan bir yapay zeka şirketi. Claude adlı dil modellerini geliştiriyor.<a class="ref" href="#k12">12</a> Halka arz için ABD Menkul Kıymetler ve Borsa Komisyonu'na (SEC) S-1 belgesini <strong>26 Ekim'de</strong> sundu.<a class="ref" href="#k7">7</a></p>
+    <figure class="photo">
+      <div class="frame"><img class="photo-img" src="/blog/assets/anthropic-halka-arz/gorsel-2.jpg" width="1100" height="733" loading="lazy" alt="Beyaz Saray'ın Roosevelt Odası'nda uzun bir masa etrafında oturan teknoloji şirketi yöneticileri ve masanın başında konuşan Kamala Harris."></div>
+      <figcaption>Mayıs 2023'te Beyaz Saray'da yapay zeka şirketlerinin yöneticileriyle yapılan toplantı. Masada Anthropic'in CEO'su Dario Amodei, OpenAI'dan Sam Altman, Microsoft'tan Satya Nadella ve Alphabet'ten Sundar Pichai vardı. Masanın başında dönemin Başkan Yardımcısı Kamala Harris oturuyor.
+        <span class="credit">Fotoğraf: Lawrence Jackson, Beyaz Saray · Kamu malı · <a href="https://commons.wikimedia.org/wiki/File:V20230504LJ-0199-2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span>
+      </figcaption>
+    </figure>
+    <p>Şirket başlangıçta hisse başına 70 ile 78 dolar arasından 825 milyon hisse satmayı planlıyordu. Talep beklenenden yüksek gelince fiyatı <strong>83 dolara</strong> çıkardı ve satılan hisse sayısını 980 milyona yükseltti.<a class="ref" href="#k3">3</a></p>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2">Kronoloji: 26 Ekim-20 Kasım</h2>
+    <ol class="timeline">
+      <li class="reveal">
+        <span class="day">Pazartesi, 26 Ekim</span>
+        <h3>S-1 belgesi sunuldu</h3>
+        <p>Anthropic, hisselerini Nasdaq'ta ANT koduyla işleme açmayı planladığını açıkladı. Hisse sayısı ve fiyat aralığı o gün belli değildi.<a class="ref" href="#k7">7</a></p>
+      </li>
+      <li class="reveal">
+        <span class="day">Çarşamba, 18 Kasım</span>
+        <h3>Fiyat belirlendi</h3>
+        <p>Hisse başına 83 dolardan 980 milyon hisse satıldı. Bunların 956,4 milyonunu Anthropic, 23,6 milyonunu mevcut hissedarlar sattı. Aracı kurumlara 147 milyon ek hisse satma opsiyonu verildi.<a class="ref" href="#k1">1</a></p>
+      </li>
+      <li class="reveal key">
+        <span class="day">Perşembe, 19 Kasım</span>
+        <h3>İşlem başladı</h3>
+        <p>Hisse 111,50 dolardan açıldı, yani halka arz fiyatının %34 üstünden. Günü 97,17 dolardan, %17 yükselişle kapattı. İlk gün 846 milyon hisse el değiştirdi; SpaceX'in ilk gününde bu sayı 522 milyondu.<a class="ref" href="#k4">4</a></p>
+      </li>
+      <li class="reveal key">
+        <span class="day">Cuma, 20 Kasım</span>
+        <h3>Halka arz tamamlandı</h3>
+        <p>Aracı kurumlar ek opsiyonun tamamını kullandı ve satılan hisse 1,127 milyara çıktı. Brüt gelir yaklaşık 93,5 milyar dolar oldu, bunun 91,6 milyarı Anthropic'e kaldı. Hisse günü 88,91 dolardan kapattı.<a class="ref" href="#k2">2</a><a class="ref" href="#k5">5</a></p>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="s3">
+    <h2 id="s3">119,5 milyar doların dökümü</h2>
+    <p>Haberlerde hem 81,3 hem de 93,5 milyar dolar rakamı geçiyor. İlki ana satışın tutarı, ikincisi aracı kurumların kullandığı ek opsiyonla birlikte toplanan para.<a class="ref" href="#k2">2</a><a class="ref" href="#k3">3</a> Anthropic ayrıca aynı fiyattan, borsa dışında, aralarında Nvidia, Microsoft ve Google'ın da olduğu yedi şirkete <strong>26 milyar dolarlık</strong> hisse sattı.<a class="ref" href="#k2">2</a></p>
+
+    <figure class="viz">
+      <p class="viz-title">Anthropic'in topladığı para üç kalemden oluşuyor</p>
+      <p class="viz-sub">Milyar dolar, hepsi hisse başına 83 dolardan</p>
+      <div class="yigin" role="img" aria-label="Ana satış 81,3; ek opsiyon 12,2; özel yerleştirme 26,0; toplam 119,5 milyar dolar.">
+        <span style="--w:68.04%;--d:.1s;background:var(--konyak)"></span>
+        <span style="--w:10.21%;--d:.9s;background:var(--grafik-lacivert)"></span>
+        <span style="--w:21.75%;--d:1.4s;background:var(--taba)"></span>
+      </div>
+      <ul class="yigin-dokum">
+        <li><i style="background:var(--konyak)"></i><span>Ana satış: 980 milyon hisse</span><b>81,3</b></li>
+        <li><i style="background:var(--grafik-lacivert)"></i><span>Ek satış opsiyonu: 147 milyon hisse</span><b>12,2</b></li>
+        <li><i style="background:var(--taba)"></i><span>Özel yerleştirme: 313 milyon hisse, yedi şirkete</span><b>26,0</b></li>
+        <li class="toplam"><i></i><span>Toplam</span><b>119,5</b></li>
+      </ul>
+      <figcaption>Hisse sayıları Anthropic'in duyurularından, tutarlar hisse sayısı ile 83 doların çarpımından.<a class="ref" href="#k1">1</a><a class="ref" href="#k2">2</a> Özel yerleştirmeye katılanlar: AMD, Broadcom, Google, Micron, Microsoft, Nvidia ve TSMC Partners.</figcaption>
+    </figure>
+
+    <p>Mevcut hissedarların sattığı 23,6 milyon hissenin yaklaşık 1,96 milyar dolarlık geliri doğrudan bu hissedarlara gitti.<a class="ref" href="#k2">2</a> Halka arzı Goldman Sachs ve Morgan Stanley yönetti. CNBC'ye göre Anthropic bankalara <strong>550 milyon dolar</strong> ödeyecek; SpaceX'in ödediği tutar yaklaşık 500 milyon dolardı.<a class="ref" href="#k4">4</a></p>
+  </section>
+
+  <section aria-labelledby="s4">
+    <h2 id="s4">Tarihin en büyük on halka arzı</h2>
+    <p>Halka arz sıralamalarında çoğunlukla ana satış tutarı kullanılıyor, çünkü ek opsiyon her işlemde kullanılmıyor. Halka arz verileri derleyen Renaissance Capital'in listesi de bu yöntemle hazırlanıyor.<a class="ref" href="#k6">6</a> Listeden derlediğim ilk on şöyle:</p>
+
+    <figure class="viz">
+      <p class="viz-title">İlk üç sıra 2026'ya ait</p>
+      <p class="viz-sub">Ana satış tutarı, milyar dolar. Ek opsiyon dahil değil, enflasyona göre düzeltilmedi.</p>
+      <div class="hbars">
+        <div><div class="hbar-lbl"><span>Anthropic <small>2026 · Nasdaq</small></span><b>81,3</b></div><div class="hbar-track"><div class="hbar-fill hot" style="--w:100%;--d:.05s"></div></div></div>
+        <div><div class="hbar-lbl"><span>SpaceX <small>2026 · Nasdaq</small></span><b>75,0</b></div><div class="hbar-track"><div class="hbar-fill hot" style="--w:92.21%;--d:.15s"></div></div></div>
+        <div><div class="hbar-lbl"><span>SK hynix <small>2026 · Nasdaq</small></span><b>26,5</b></div><div class="hbar-track"><div class="hbar-fill hot" style="--w:32.59%;--d:.25s"></div></div></div>
+        <div><div class="hbar-lbl"><span>Saudi Aramco <small>2019 · Tadawul</small></span><b>25,6</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:31.47%;--d:.35s"></div></div></div>
+        <div><div class="hbar-lbl"><span>Alibaba <small>2014 · NYSE</small></span><b>21,8</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:26.76%;--d:.45s"></div></div></div>
+        <div><div class="hbar-lbl"><span>SoftBank Corp <small>2018 · Tokyo</small></span><b>21,3</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:26.24%;--d:.55s"></div></div></div>
+        <div><div class="hbar-lbl"><span>NTT Mobile <small>1998 · Tokyo</small></span><b>18,1</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:22.24%;--d:.65s"></div></div></div>
+        <div><div class="hbar-lbl"><span>Visa <small>2008 · NYSE</small></span><b>17,9</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:21.96%;--d:.75s"></div></div></div>
+        <div><div class="hbar-lbl"><span>AIA <small>2010 · Hong Kong</small></span><b>17,8</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:21.9%;--d:.85s"></div></div></div>
+        <div><div class="hbar-lbl"><span>ENEL <small>1999 · NYSE</small></span><b>16,5</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:20.23%;--d:.95s"></div></div></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--konyak)"></i>2026</span><span><i style="background:var(--grafik-lacivert)"></i>Önceki yıllar</span></div>
+      <figcaption>Renaissance Capital'in dünya genelindeki en büyük halka arzlar listesinden derlendi; tutarlar nominal dolar.<a class="ref" href="#k6">6</a> Çubuk boyları tutarlarla orantılı.</figcaption>
+    </figure>
+
+    <p>Listenin ilk üç sırası 2026'ya ait ve bu üç halka arzın toplamı 182,8 milyar dolar. Onları izleyen yedi rekorun toplamı ise nominal olarak <strong>138,9 milyar dolar</strong>.<a class="ref" href="#k6">6</a> Tutarlar enflasyona göre düzeltilmiş değil, düzeltilse eski işlemler daha büyük görünürdü. Yine de Anthropic ve SpaceX, listenin geri kalanından açık ara önde.</p>
+    <p>Ek opsiyonlar dahil edildiğinde de sıralamanın başı değişmiyor. Opsiyonla birlikte Anthropic 93,5 milyar dolar, SpaceX ise 85,7 milyar dolar topladı.<a class="ref" href="#k2">2</a><a class="ref" href="#k3">3</a></p>
+  </section>
+
+  <section aria-labelledby="s5">
+    <h2 id="s5">Değerleme 20 ayda 20 katını aştı</h2>
+    <p>Anthropic, Mart 2025'ten bu yana dört yatırım turu yaptı. Mart 2025'te 61,5 milyar dolar olan değerlemesi, Mayıs 2026'da 965 milyar dolara çıktı.<a class="ref" href="#k8">8</a><a class="ref" href="#k11">11</a> CNBC'ye göre halka arz fiyatı şirkete, tam seyreltilmiş olarak <strong>yaklaşık 1,5 trilyon dolar</strong> değer biçiyor.<a class="ref" href="#k3">3</a></p>
+
+    <figure class="viz">
+      <p class="viz-title">Anthropic'in değerlemesi, milyar dolar</p>
+      <p class="viz-sub">Yatırım turlarında yatırım sonrası değerleme, son satırda halka arz fiyatından değer</p>
+      <div class="hbars">
+        <div><div class="hbar-lbl"><span>Mart 2025 <small>E serisi</small></span><b>61,5</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:4.1%;--d:.05s"></div></div></div>
+        <div><div class="hbar-lbl"><span>Eylül 2025 <small>F serisi</small></span><b>183</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:12.2%;--d:.25s"></div></div></div>
+        <div><div class="hbar-lbl"><span>Şubat 2026 <small>G serisi</small></span><b>380</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:25.33%;--d:.45s"></div></div></div>
+        <div><div class="hbar-lbl"><span>Mayıs 2026 <small>H serisi</small></span><b>965</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:64.33%;--d:.65s"></div></div></div>
+        <div><div class="hbar-lbl"><span>Kasım 2026 <small>halka arz, 83 dolar</small></span><b>yaklaşık 1.500</b></div><div class="hbar-track"><div class="hbar-fill hot" style="--w:100%;--d:.85s"></div></div></div>
+      </div>
+      <div class="multiplier">22-24 kat<small>20 ayda, hesaplama yöntemine göre</small></div>
+      <figcaption>Yatırım turları Anthropic'in duyurularından.<a class="ref" href="#k8">8</a><a class="ref" href="#k9">9</a><a class="ref" href="#k10">10</a><a class="ref" href="#k11">11</a> Halka arz değeri CNBC'den; hesaplama yöntemine göre kaynaklar 1,38 ile 1,5 trilyon dolar arasında rakamlar veriyor.<a class="ref" href="#k3">3</a><a class="ref" href="#k6">6</a></figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="s5b">
+    <h2 id="s5b">Gelir hızla büyüyor, şirket hâlâ zarar ediyor</h2>
+    <p>Halka arz izahnamesine göre Anthropic'in geliri 2023'te 41 milyon dolardı. 2025'te 4,6 milyar dolara, 2026'nın ilk dokuz ayında 33,2 milyar dolara çıktı. Bu, bir önceki yılın aynı dönemine göre <strong>13 kat</strong> artış.<a class="ref" href="#k13">13</a></p>
+    <p>Şirket aynı dönemde zarar etmeye devam etti. Net zarar 2025'te 42 milyar dolar, 2026'nın ilk dokuz ayında ise <strong>104 milyar dolar</strong> oldu.<a class="ref" href="#k13">13</a></p>
+
+    <figure class="viz">
+      <p class="viz-title">Gelir ve net zarar, milyar dolar</p>
+      <p class="viz-sub">Bütün çubuklar aynı ölçekte. Zarar çubuğunun açık renkli kısmı, dönüştürülebilir borç senetlerindeki değer değişimi.</p>
+      <div class="finans">
+        <div>
+          <div class="donem">2023, yıl</div>
+          <div class="satir"><span>Gelir</span><div class="iz"><span style="--w:.04%;--d:.05s;background:var(--grafik-lacivert)"></span></div><b>0,04</b></div>
+          <div class="satir"><span>Net zarar</span><div class="iz"><span style="--w:.47%;--d:.1s;background:var(--konyak)"></span><span style="--w:1.0%;--d:.2s;background:var(--taba)"></span></div><b>1,5</b></div>
+        </div>
+        <div>
+          <div class="donem">2024, yıl</div>
+          <div class="satir"><span>Gelir</span><div class="iz"><span style="--w:.37%;--d:.15s;background:var(--grafik-lacivert)"></span></div><b>0,4</b></div>
+          <div class="satir"><span>Net zarar</span><div class="iz"><span style="--w:2.76%;--d:.2s;background:var(--konyak)"></span><span style="--w:5.22%;--d:.35s;background:var(--taba)"></span></div><b>8,3</b></div>
+        </div>
+        <div>
+          <div class="donem">2025, yıl</div>
+          <div class="satir"><span>Gelir</span><div class="iz"><span style="--w:4.41%;--d:.25s;background:var(--grafik-lacivert)"></span></div><b>4,6</b></div>
+          <div class="satir"><span>Net zarar</span><div class="iz"><span style="--w:7.36%;--d:.3s;background:var(--konyak)"></span><span style="--w:32.98%;--d:.45s;background:var(--taba)"></span></div><b>42,0</b></div>
+        </div>
+        <div>
+          <div class="donem">2025, ilk dokuz ay</div>
+          <div class="satir"><span>Gelir</span><div class="iz"><span style="--w:2.45%;--d:.35s;background:var(--grafik-lacivert)"></span></div><b>2,5</b></div>
+          <div class="satir"><span>Net zarar</span><div class="iz"><span style="--w:4.8%;--d:.4s;background:var(--konyak)"></span><span style="--w:19.33%;--d:.55s;background:var(--taba)"></span></div><b>25,1</b></div>
+        </div>
+        <div>
+          <div class="donem">2026, ilk dokuz ay</div>
+          <div class="satir"><span>Gelir</span><div class="iz"><span style="--w:31.95%;--d:.45s;background:var(--grafik-lacivert)"></span></div><b>33,2</b></div>
+          <div class="satir"><span>Net zarar</span><div class="iz"><span style="--w:9.34%;--d:.5s;background:var(--konyak)"></span><span style="--w:90.66%;--d:.65s;background:var(--taba)"></span></div><b>104,0</b></div>
+        </div>
+      </div>
+      <div class="legend"><span><i style="background:var(--grafik-lacivert)"></i>Gelir</span><span><i style="background:var(--konyak)"></i>Zararın geri kalanı</span><span><i style="background:var(--taba)"></i>Dönüştürülebilir senetlerdeki değer değişimi</span></div>
+      <figcaption>Anthropic'in 19 Kasım 2026 tarihli halka arz izahnamesindeki özet finansal tablodan.<a class="ref" href="#k13">13</a> Rakamlar yuvarlandı; 2023 ve 2024 gelirleri çok küçük olduğu için çubukları neredeyse görünmüyor.</figcaption>
+    </figure>
+
+    <p>Bu zararın büyük kısmı şirketin kasasından çıkan para değil. İzahnameye göre 2026'nın ilk dokuz ayındaki zararın <strong>94,3 milyar doları</strong>, dönüştürülebilir borç senetlerinin değer değişiminden geliyor. Şirket, bu değişimin esas olarak Anthropic'in değeri yükseldikçe senetlerin de değerlenmesinden kaynaklandığını yazıyor.<a class="ref" href="#k13">13</a></p>
+    <p>Şirketin asıl işinden doğan faaliyet zararı ise küçülüyor. 2025'in ilk dokuz ayında 5,2 milyar dolar olan faaliyet zararı, 2026'nın aynı döneminde 1,3 milyar dolara indi. En büyük gider kalemi, modelleri eğitmek ve çalıştırmak için gereken hesaplama ve altyapı: 2026'nın ilk dokuz ayında 18,8 milyar dolar, yani gelirin <strong>yaklaşık %57'si</strong>.<a class="ref" href="#k13">13</a></p>
+  </section>
+
+  <section aria-labelledby="s6">
+    <h2 id="s6">İlk hafta: rekor ve satış dalgası</h2>
+    <p>Hisse ilk gün yükseldi ama cuma günü ilk günün kazancının yarısından fazlasını geri verdi. Yine de halka arz fiyatının <strong>%7 üstünde</strong> kapattı.<a class="ref" href="#k4">4</a><a class="ref" href="#k5">5</a></p>
+
+    <figure class="viz">
+      <p class="viz-title">Anthropic hissesinin ilk iki günü, dolar</p>
+      <p class="viz-sub">Halka arz fiyatına göre değişim parantez içinde</p>
+      <div class="hbars">
+        <div><div class="hbar-lbl"><span>Halka arz fiyatı <small>18 Kasım</small></span><b>83,00</b></div><div class="hbar-track"><div class="hbar-fill soluk" style="--w:74.44%;--d:.05s"></div></div></div>
+        <div><div class="hbar-lbl"><span>İlk işlem <small>19 Kasım açılış</small></span><b>111,50 (+%34)</b></div><div class="hbar-track"><div class="hbar-fill hot" style="--w:100%;--d:.25s"></div></div></div>
+        <div><div class="hbar-lbl"><span>İlk gün kapanışı <small>19 Kasım</small></span><b>97,17 (+%17)</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:87.15%;--d:.45s"></div></div></div>
+        <div><div class="hbar-lbl"><span>Cuma kapanışı <small>20 Kasım</small></span><b>88,91 (+%7)</b></div><div class="hbar-track"><div class="hbar-fill" style="--w:79.74%;--d:.65s"></div></div></div>
+      </div>
+      <figcaption>Fiyatlar CNBC'den, değişimler halka arz fiyatına göre hesaplandı.<a class="ref" href="#k4">4</a><a class="ref" href="#k5">5</a></figcaption>
+    </figure>
+
+    <p>Düşüş yalnızca Anthropic'te değildi. Nasdaq beş işlem gününde %10 geriledi ve Covid'in ilk günlerinden bu yana en kötü haftasını geçirdi. Nvidia hissesi aynı hafta <strong>%23 düştü</strong>; bu, son 18 yılın en sert haftalık düşüşü.<a class="ref" href="#k5">5</a> Nvidia'nın kurucusu Jensen Huang'ın 12 Kasım'daki istifasını <a href="/blog/jensen-huang-nvidia/">önceki yazıda</a> anlatmıştım.</p>
+  </section>
+
+  <aside class="yazar-kutusu" aria-label="Yazar hakkında">
+  <p class="yazar-etiket">Yazan</p>
+  <p class="yazar-ad"><a href="/" rel="author">Utku Cengiz Acar</a></p>
+  <p class="yazar-linkler"><a href="https://www.linkedin.com/in/utkucengizacar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/">Kişisel sayfa ve CV</a> · <a href="/blog/">Tüm yazılar</a></p>
+</aside>
+
+  <section class="sources" aria-labelledby="src-h">
+    <h2 id="src-h">Kaynaklar</h2>
+    <ol>
+      <li id="k1">Anthropic, “<a href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering" target="_blank" rel="noopener">Anthropic prices initial public offering</a>”, 18 Kasım 2026.</li>
+      <li id="k2">Anthropic, “<a href="https://www.anthropic.com/news/ipo-close" target="_blank" rel="noopener">Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement</a>”, 20 Kasım 2026.</li>
+      <li id="k3">CNBC, “<a href="https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html" target="_blank" rel="noopener">Anthropic IPO raises over $81 billion in largest offering on record, topping SpaceX</a>”, 18 Kasım 2026.</li>
+      <li id="k4">CNBC, “<a href="https://www.cnbc.com/2026/11/19/anthropic-ipo-ant-live-updates.html" target="_blank" rel="noopener">Anthropic IPO live updates: ANT stock price and Nasdaq debut</a>”, 19 Kasım 2026.</li>
+      <li id="k5">CNBC, “<a href="https://www.cnbc.com/2026/11/21/anthropic-ipo-tech-selloff.html" target="_blank" rel="noopener">Anthropic's record IPO collides with tech's worst week on Wall Street since 2020</a>”, 21 Kasım 2026.</li>
+      <li id="k6">Renaissance Capital, “<a href="https://www.renaissancecapital.com/IPO-Center/Stats/Largest-Global-IPOs" target="_blank" rel="noopener">Largest Global IPOs</a>”. Erişim: 22 Kasım 2026.</li>
+      <li id="k7">Anthropic, “<a href="https://www.anthropic.com/news/s1-sec" target="_blank" rel="noopener">Anthropic files S-1 with the SEC for proposed initial public offering</a>”, 26 Ekim 2026.</li>
+      <li id="k8">Anthropic, “<a href="https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation" target="_blank" rel="noopener">Anthropic raises Series E at $61.5B post-money valuation</a>”, 3 Mart 2025.</li>
+      <li id="k9">Anthropic, “<a href="https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation" target="_blank" rel="noopener">Anthropic raises $13B Series F at $183B post-money valuation</a>”, 2 Eylül 2025.</li>
+      <li id="k10">Anthropic, “<a href="https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation" target="_blank" rel="noopener">Anthropic raises $30 billion in Series G funding at $380 billion post-money valuation</a>”, 12 Şubat 2026.</li>
+      <li id="k11">Anthropic, “<a href="https://www.anthropic.com/news/series-h" target="_blank" rel="noopener">Anthropic raises $65B in Series H funding at $965B post-money valuation</a>”, 28 Mayıs 2026.</li>
+      <li id="k12">Wikipedia, “<a href="https://en.wikipedia.org/wiki/Anthropic" target="_blank" rel="noopener">Anthropic</a>”. Erişim: 22 Kasım 2026.</li>
+      <li id="k13">Anthropic, PBC, “<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">Prospectus (Form 424B4)</a>”, ABD Menkul Kıymetler ve Borsa Komisyonu (SEC), 19 Kasım 2026. Özet konsolide finansal veriler bölümü.</li>
+    </ol>
+    <h2 style="margin-top:1.75rem">Fotoğraf ve belge</h2>
+    <ul>
+      <li>Kapaktaki kesit: Anthropic'in 20 Kasım 2026 tarihli kapanış duyurusunun ekran görüntüsü, kısa alıntı olarak. <a href="https://www.anthropic.com/news/ipo-close" target="_blank" rel="noopener">Kaynak</a></li>
+      <li>Beyaz Saray'daki yapay zeka toplantısı, 4 Mayıs 2023: Lawrence Jackson, Beyaz Saray. ABD federal hükümeti çalışanının görev sırasında çektiği fotoğraf, kamu malı. <a href="https://commons.wikimedia.org/wiki/File:V20230504LJ-0199-2.jpg" target="_blank" rel="noopener">Kaynak</a></li>
+    </ul>
+    <p class="note">Bu yazı 22 Kasım 2026 itibarıyla erişilebilen bilgilere dayanıyor. Halka arzın tutarı kaynaklarda 81,3, 93,5 ve 119,5 milyar dolar olarak geçiyor; aradaki fark, ek opsiyonun ve özel yerleştirmenin dahil edilip edilmemesinden. Karşılaştırmalarda ana satış tutarı kullanıldı. Değerleme rakamları hesaplama yöntemine göre kaynaktan kaynağa değişiyor. Finansal rakamlar izahnamedeki özet tablodan alındı ve yuvarlandı; 2026 rakamları dokuz aylıktır. Grafikler bu yazı için hazırlandı. Fotoğraf ABD hükümeti eseri olduğu için kamu malı; duyuru kesiti kısa alıntı olarak kullanıldı.</p>
+  </section>
+</main>
+
+<aside class="gloss-panel" id="sozluk" aria-label="Sözlük">
+  <button type="button" class="gloss-toggle" aria-expanded="false" aria-controls="gloss-body">
+    <span class="gloss-title">Sözlük</span>
+    <span class="gloss-count">8 kavram</span>
+    <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="gloss-body" id="gloss-body">
+    <div class="gloss-inner">
+      <dl class="gloss-list">
+        <div><dt>S-1</dt><dd>ABD'de halka arz için SEC'e sunulan kayıt belgesi. Şirketin finansal bilgilerini ve risklerini içerir.</dd></div>
+        <div><dt>Fiyat aralığı</dt><dd>Halka arzdan önce duyurulan, hisse fiyatının hangi aralıkta belirleneceğine dair ön tahmin. Talep yüksekse fiyat aralığın üstüne çıkabilir.</dd></div>
+        <div><dt>Ek satış opsiyonu (greenshoe)</dt><dd>Aracı kurumlara verilen, talep yüksekse halka arz fiyatından ek hisse satma hakkı. Anthropic'te 147 milyon hisseydi ve tamamı kullanıldı.</dd></div>
+        <div><dt>Özel yerleştirme</dt><dd>Hisselerin borsa dışında, seçilmiş yatırımcılara doğrudan satılması.</dd></div>
+        <div><dt>Yatırım sonrası değerleme</dt><dd>Bir yatırım turunda yeni para şirkete girdikten sonra şirkete biçilen değer (post-money).</dd></div>
+        <div><dt>Faaliyet zararı</dt><dd>Şirketin asıl işinden, yani gelirlerinden işletme giderleri düşüldükten sonra kalan zarar. Faiz ve finansal araçlardaki değer değişimleri buna dahil değil.</dd></div>
+        <div><dt>Dönüştürülebilir borç senedi</dt><dd>Yatırımcıya verilen ve ileride şirket hissesine çevrilebilen borç. Şirketin değeri arttıkça senedin muhasebedeki değeri de artar ve bu artış zarar olarak yazılır.</dd></div>
+        <div><dt>Tam seyreltilmiş değer</dt><dd>Opsiyonlar ve hisseye dönüşebilecek haklar dahil, ileride çıkabilecek bütün hisseler sayılarak hesaplanan şirket değeri.</dd></div>
+      </dl>
+    </div>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <div class="layout"><div class="col"><a href="/blog/">Tüm yazılar</a> · <a href="/">Utku Cengiz Acar</a> · 22 Kasım 2026</div></div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Okuma ilerleme çubuğu */
+  var bar = document.querySelector('.progress span');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Sayaçlar */
+  function fmt(v, dec) { return v.toLocaleString('tr-TR', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  function runCount(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    var end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
+    if (reduce) { el.textContent = fmt(end, dec); return; }
+    var t0 = performance.now(), dur = 1300;
+    (function step(t) {
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(end * e, dec);
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  if (!reduce) counters.forEach(function (el) { el.textContent = fmt(0, +(el.dataset.dec || 0)); });
+
+  /* Görünür olunca canlandır */
+  var targets = document.querySelectorAll('.reveal, figure.viz, figure.photo');
+  function activate(el) {
+    el.classList.add('is-visible');
+    el.querySelectorAll('[data-count]').forEach(runCount);
+  }
+  if (!('IntersectionObserver' in window) || reduce) {
+    targets.forEach(activate);
+    counters.forEach(runCount);
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { activate(en.target); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -40px 0px' });
+  targets.forEach(function (el) { io.observe(el); });
+})();
+
+(function () {
+  /* Sözlük paneli: geniş ekranda sağda sabit, telefonda sağ altta düğme */
+  var panel = document.getElementById('sozluk');
+  if (!panel) return;
+  var btn = panel.querySelector('.gloss-toggle');
+  var mq = window.matchMedia('(min-width: 1040px)');
+  function key() { return 'sozluk-' + (mq.matches ? 'genis' : 'dar'); }
+  function setOpen(open, remember) {
+    panel.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (remember) { try { localStorage.setItem(key(), open ? '1' : '0'); } catch (e) {} }
+  }
+  function init() {
+    var saved = null;
+    try { saved = localStorage.getItem(key()); } catch (e) {}
+    setOpen(saved === null ? mq.matches : saved === '1', false);
+  }
+  init();
+  if (mq.addEventListener) mq.addEventListener('change', init); else if (mq.addListener) mq.addListener(init);
+  btn.addEventListener('click', function () { setOpen(!panel.classList.contains('open'), true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !mq.matches && panel.classList.contains('open')) setOpen(false, true);
+  });
+
+  /* Telefonda düğme kapak geçilince belirsin */
+  var hero = document.querySelector('header.hero');
+  function checkAway() {
+    if (!hero) return;
+    panel.classList.toggle('away', window.scrollY < hero.offsetHeight * 0.7);
+  }
+  window.addEventListener('scroll', checkAway, { passive: true });
+  checkAway();
+})();
+</script>
+</body>
+</html>
+{% endraw %}

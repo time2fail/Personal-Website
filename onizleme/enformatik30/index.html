@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Enformatik Enstitüsü 30. Yıl Çerçevesi</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kutlama, sıcak ama kurumsal
+   IDEA: bir yıl dönümü fotoğraf standı — fotoğrafınız ortada, 30. yıl çerçeveleri yanında
+   PICTURE: canlı çerçeveli fotoğrafın kendisi, büyük
+   COLOUR and TYPE: beyaz, ODTÜ kırmızısı #c8102e, koyu antrasit #1d1f24; Red Hat
+   LAYOUT: önizleme solda, adımlar sağda; telefonda alt alta */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f4,#141518);--card:light-dark(#fff,#1f2126);--ink:light-dark(#1d1f24,#eceae8);--mute:light-dark(#62646b,#a3a5ad);--line:light-dark(#e2dfdc,#33363d);--acc:#c8102e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif}
+header{background:var(--acc);color:#fff;padding:26px max(5vw,16px);display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.big{font:900 clamp(64px,9vw,104px)/.85 "Red Hat Display",sans-serif;letter-spacing:-.03em}
+.big small{display:block;font:700 15px "Red Hat Display";letter-spacing:0;margin-top:6px}
+h1{font:700 clamp(24px,3.6vw,40px)/1.08 "Red Hat Display",sans-serif;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:#ffe3e7;max-width:60ch}
+main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding:28px max(5vw,16px);max-width:1240px;margin:auto}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+canvas{width:100%;height:auto;display:block;border-radius:8px;touch-action:none;cursor:grab}
+.hint{color:var(--mute);font-size:14px;margin:10px 2px 0}
+.panel{display:grid;gap:22px;align-content:start}
+h2{font:700 18px "Red Hat Display",sans-serif;margin:0 0 10px}
+.drop{display:flex;align-items:center;justify-content:center;min-height:96px;border:2px dashed var(--line);border-radius:12px;background:var(--card);cursor:pointer;text-align:center;padding:12px;font-weight:500}
+.drop.over{border-color:var(--acc)}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.frames button{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px;cursor:pointer;color:var(--ink);font:500 13px "Red Hat Text"}
+.frames button[aria-pressed=true]{border-color:var(--acc)}
+.frames canvas{cursor:pointer;border-radius:6px;margin-bottom:4px}
+.hikaye #out{width:auto;max-width:100%;max-height:78vh;margin:0 auto}
+.hikaye #cap,.hikaye label[for=cap]{display:none}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.seg button{min-height:44px;padding:0 16px;border:0;background:var(--card);color:var(--ink);font:500 15px "Red Hat Text";cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:700}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input[type=text]{width:100%;font:16px "Red Hat Text";padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 22px;border:0;border-radius:12px;font:700 16px "Red Hat Display";cursor:pointer;background:var(--acc);color:#fff}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,.drop:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 16px 30px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div style="background:#1d1f24;color:#fff;text-align:center;font:500 14px/1.4 'Red Hat Text',system-ui,sans-serif;padding:8px 16px">Önizleme · taslak sürüm</div>
+<header>
+  <div class="big">30<small>YIL · 1996–2026</small></div>
+  <div>
+    <h1>ODTÜ Enformatik Enstitüsü 30. Yıl Fotoğraf Çerçevesi</h1>
+    <p>Fotoğrafınızı yükleyin, 30. yıl çerçevelerinden birini seçin ve indirin. Paylaşırken <strong>#ODTUEnformatik30</strong> etiketini kullanın. Fotoğrafınız hiçbir sunucuya gönderilmez; tüm işlem tarayıcınızda yapılır.</p>
+  </div>
+</header>
+<main>
+  <section class="stage">
+    <canvas id="out" width="1080" height="1080" aria-label="Çerçeveli fotoğraf önizlemesi"></canvas>
+    <p class="hint">Fotoğrafı sürükleyerek konumlandırın, yakınlaştırma çubuğuyla boyutunu ayarlayın.</p>
+  </section>
+  <section class="panel">
+    <div>
+      <h2>1. Fotoğrafınız</h2>
+      <label class="drop" id="drop" tabindex="0">Fotoğraf seçmek için tıklayın ya da buraya bırakın
+        <input type="file" id="file" accept="image/*" hidden></label>
+      <label for="zoom">Yakınlaştırma</label>
+      <input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
+    </div>
+    <div>
+      <h2>2. Çerçeve seçin</h2>
+      <div class="seg" id="mode" role="group" aria-label="Biçim"><button data-m="kare" aria-pressed="true">Kare · gönderi</button><button data-m="hikaye" aria-pressed="false">Hikâye · yatay foto</button><button data-m="hikaye_dikey" aria-pressed="false">Hikâye · dikey foto</button></div>
+      <div class="frames" id="frames"></div>
+      <label for="cap">Not (Anı çerçevesinde görünür, isteğe bağlı)</label>
+      <input type="text" id="cap" value="30. yılımız kutlu olsun!" maxlength="36">
+    </div>
+    <div>
+      <h2>3. İndirin</h2>
+      <div class="row">
+        <button class="btn" id="dl" disabled>PNG olarak indir</button>
+        <button class="btn sec" id="reset">Konumu sıfırla</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>ODTÜ Enformatik Enstitüsü · 1996–2026 · <strong>#ODTUEnformatik30</strong></footer>
+<script>
+{
+const S=1080,RED='#c8102e',DARK='#1d1f24',F='"Red Hat Display",sans-serif';
+const out=document.getElementById('out'),ctx=out.getContext('2d'),cap=document.getElementById('cap');
+let photo=null,zoom=1,ox=0,oy=0,frame='sihirbaz';
+
+function ring(c,b,bb){c.beginPath();c.rect(0,0,S,S);c.rect(b,b,S-2*b,S-b-(bb||b));c.fill('evenodd')}
+function txt(c,t,x,y,col,size,wt,al,max){if(!t)return;c.fillStyle=col;c.font=`${wt} ${size}px ${F}`;c.textAlign=al||'center';c.textBaseline='middle';c.fillText(t,x,y,max||S-140)}
+// text along a circle; top=true reads clockwise over the top, false reads left-to-right along the bottom
+function arcText(c,t,r,size,top,col){c.save();c.font=`700 ${size}px ${F}`;c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';
+  const chars=[...t],ws=chars.map(ch=>c.measureText(ch).width+size*.12),tot=ws.reduce((a,b)=>a+b,0);
+  let a=(top?-Math.PI/2:Math.PI/2)+(top?-1:1)*tot/r/2;
+  chars.forEach((ch,i)=>{const d=ws[i]/r/2;a+=top?d:-d;c.save();c.translate(S/2+r*Math.cos(a),S/2+r*Math.sin(a));c.rotate(top?a+Math.PI/2:a-Math.PI/2);c.fillText(ch,0,0);c.restore();a+=top?d:-d});
+  c.restore()}
+function binary(c,x,y,w,h,col){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=col;c.font=`500 22px monospace`;c.textAlign='left';c.textBaseline='top';
+  let s=1996;for(let yy=y;yy<y+h;yy+=26)for(let xx=x;xx<x+w;xx+=16){s=(s*9301+49297)%233280;c.fillText(s/233280>.5?'1':'0',xx,yy)}c.restore()}
+
+// PNG çerçeveler (fotoğraf penceresi transparan). kare: 1080×1080 gönderi, hikaye: 1080×1920 Instagram hikâyesi.
+// hikaye_dikey: 1080×1920, pencere ~4:5 dikey (dikey çekilmiş fotoğraf ve selfie için)
+// hole = pencerenin piksel konumu [x,y,w,h]; hikaye sürümünde pencere 4:3 (yatay telefon fotoğrafı kırpılmadan sığar)
+let mode='kare';
+const HGT={kare:1080,hikaye:1920,hikaye_dikey:1920};
+const PNG={
+  sihirbaz:{name:'Kurulum Sihirbazı',kare:['cerceveler/sihirbaz_30yil.png',[109,132,862,810]],hikaye:['cerceveler/sihirbaz_30yil_hikaye.png',[124,530,832,624]],hikaye_dikey:['cerceveler/sihirbaz_30yil_hikaye_dikey.png',[109,382,862,1059]]},
+  komut:{name:'Komut → YZ',kare:['cerceveler/komut_yz_30yil.png',[102,132,876,810]],hikaye:['cerceveler/komut_yz_30yil_hikaye.png',[102,561,876,657]],hikaye_dikey:['cerceveler/komut_yz_30yil_hikaye_dikey.png',[102,382,876,1059]]},
+  zaman:{name:'Zaman Tüneli',kare:['cerceveler/zaman_tuneli_30yil.png',[104,132,873,810]],hikaye:['cerceveler/zaman_tuneli_30yil_hikaye.png',[104,527,873,654]],hikaye_dikey:['cerceveler/zaman_tuneli_30yil_hikaye_dikey.png',[104,382,873,1059]]}
+};
+const FR={
+  klasik:{name:'Klasik',hole:[60,60,960,800],draw(c){
+    c.fillStyle='#fff';ring(c,60,220);c.fillStyle=RED;c.fillRect(60,860,960,8);
+    txt(c,'ODTÜ Enformatik Enstitüsü',60,935,DARK,50,700,'left',720);
+    txt(c,'Kuruluşunun 30. Yılı · 1996–2026',60,995,RED,36,500,'left',720);
+    txt(c,'30',1020,950,RED,170,900,'right');txt(c,'YIL',1020,1040,DARK,28,700,'right')}},
+  rozet:{name:'Rozet',hole:[170,170,740,740,1],draw(c){
+    c.save();c.beginPath();c.rect(0,0,S,S);c.moveTo(S/2+370,S/2);c.arc(S/2,S/2,370,0,Math.PI*2,true);c.fillStyle=RED;c.fill('evenodd');c.restore();
+    c.strokeStyle='#fff';c.lineWidth=14;c.beginPath();c.arc(S/2,S/2,378,0,7);c.stroke();
+    c.lineWidth=3;c.beginPath();c.arc(S/2,S/2,500,0,7);c.stroke();
+    arcText(c,'ODTÜ ENFORMATİK ENSTİTÜSÜ',440,52,true,'#fff');
+    arcText(c,'1996 · 30. YIL · 2026',440,46,false,'#fff');
+    [Math.PI,0].forEach(a=>{c.fillStyle='#fff';c.beginPath();c.arc(S/2+440*Math.cos(a),S/2+440*Math.sin(a),10,0,7);c.fill()})}},
+  dijital:{name:'Dijital',hole:[90,90,900,820],draw(c){
+    c.fillStyle='#16181d';ring(c,90,170);binary(c,0,0,S,S,'rgba(255,255,255,.09)');
+    c.fillStyle='#16181d';c.fillRect(90,910,900,170);
+    c.strokeStyle=RED;c.lineWidth=10;[[90,90,1,1],[990,90,-1,1],[90,910,1,-1],[990,910,-1,-1]].forEach(([x,y,dx,dy])=>{c.beginPath();c.moveTo(x+70*dx,y);c.lineTo(x,y);c.lineTo(x,y+70*dy);c.stroke()});
+    c.fillStyle=RED;c.fillRect(780,0,210,190);txt(c,'30',885,85,'#fff',130,900);txt(c,'YIL',885,160,'#fff',30,700);
+    txt(c,'<ENFORMATİK ENSTİTÜSÜ/>',90,975,'#fff',48,700,'left',900);
+    txt(c,'ODTÜ · 1996 → 2026',90,1035,'#ff8a9b',34,500,'left',900)}},
+  serit:{name:'Şerit',hole:[0,0,S,S],draw(c){
+    const g=c.createLinearGradient(0,S-360,0,S);g.addColorStop(0,'rgba(29,31,36,0)');g.addColorStop(1,'rgba(29,31,36,.92)');c.fillStyle=g;c.fillRect(0,S-360,S,360);
+    c.fillStyle=RED;c.beginPath();c.moveTo(0,60);c.lineTo(400,60);c.lineTo(360,120);c.lineTo(400,180);c.lineTo(0,180);c.fill();
+    txt(c,'30. YIL',60,122,'#fff',72,900,'left');
+    c.fillRect(60,S-200,12,130);
+    txt(c,'ODTÜ Enformatik Enstitüsü',100,S-160,'#fff',62,700,'left',920);
+    txt(c,'1996–2026 · Kuruluşunun 30. yılı',100,S-95,'#ffd0d7',38,500,'left',920)}},
+  ani:{name:'Anı',hole:[60,60,960,790],draw(c,t){
+    c.fillStyle='#fbfaf7';ring(c,60,230);
+    txt(c,t,S/2,925,DARK,52,500,'center',900);
+    txt(c,'ODTÜ Enformatik Enstitüsü · 30. Yıl · 1996–2026',S/2,1005,RED,32,700,'center',900);
+    c.save();c.translate(930,150);c.rotate(.18);c.fillStyle=RED;c.beginPath();c.arc(0,0,115,0,7);c.fill();
+    c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(0,0,98,0,7);c.stroke();
+    txt(c,'30',0,-12,'#fff',100,900);txt(c,'YIL',0,58,'#fff',28,700);c.restore()}}
+};
+// PNG çerçeveleri listenin başına ekle; görseller yüklenince yeniden çiz. Kod çizimli çerçeveler yalnızca kare.
+const IMG={};
+for(const[k,p] of Object.entries(PNG))for(const m of Object.keys(HGT)){const img=new Image();img.onload=()=>{draw();thumbs()};img.src=p[m][0];IMG[k+m]=img}
+const CODE={...FR};
+function frames(){const o={};
+  for(const[k,p] of Object.entries(PNG)){const[ ,h]=p[mode],img=IMG[k+mode];
+    o[k]={name:p.name,hole:[h[0]-2,h[1]-2,h[2]+4,h[3]+4],draw(c){if(img.complete&&img.naturalWidth)c.drawImage(img,0,0,S,HGT[mode])}}}
+  if(mode==='kare')Object.assign(o,CODE);
+  return o}
+
+function render(c,size,key,withPhoto){
+  const k=size/S,f=frames()[key],[hx,hy,hw,hh,round]=f.hole;
+  c.save();c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,S,HGT[mode]);
+  c.save();c.beginPath();round?c.arc(hx+hw/2,hy+hh/2,hw/2,0,7):c.rect(hx,hy,hw,hh);c.clip();
+  if(withPhoto&&photo){
+    const sc=Math.max(hw/photo.width,hh/photo.height)*zoom,w=photo.width*sc,h=photo.height*sc;
+    c.drawImage(photo,hx+(hw-w)/2+ox,hy+(hh-h)/2+oy,w,h);
+  }else{c.fillStyle='#d9d6d2';c.fillRect(hx,hy,hw,hh);c.fillStyle='#aaa59f';c.beginPath();c.arc(hx+hw/2,hy+hh*.4,hw*.14,0,7);c.fill();c.beginPath();c.ellipse(hx+hw/2,hy+hh*1.02,hw*.3,hh*.38,0,0,7);c.fill()}
+  c.restore();f.draw(c,cap.value);c.restore();
+}
+const draw=()=>render(ctx,S,frame,true);
+
+const box=document.getElementById('frames');
+function buildFrames(){
+  box.innerHTML=Object.entries(frames()).map(([k,f])=>`<button data-k="${k}" aria-pressed="${k===frame}"><canvas width="200" height="${200*HGT[mode]/S}"></canvas>${f.name}</button>`).join('')}
+buildFrames();
+const modeBox=document.getElementById('mode');
+modeBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===mode)return;
+  mode=b.dataset.m;modeBox.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(!(frame in frames()))frame='sihirbaz';
+  out.height=HGT[mode];document.body.classList.toggle('hikaye',mode!=='kare');
+  ox=oy=0;buildFrames();draw();thumbs()});
+const thumbs=()=>box.querySelectorAll('button').forEach(b=>render(b.querySelector('canvas').getContext('2d'),200,b.dataset.k,!!photo));
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;frame=b.dataset.k;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+
+const fileIn=document.getElementById('file'),drop=document.getElementById('drop'),zoomIn=document.getElementById('zoom');
+function setPhoto(file){if(!file||!file.type.startsWith('image/'))return;const img=new Image();
+  img.onload=()=>{photo=img;zoom=1;ox=oy=0;zoomIn.value=1;document.getElementById('dl').disabled=false;draw();thumbs();URL.revokeObjectURL(img.src)};
+  img.src=URL.createObjectURL(file)}
+fileIn.onchange=()=>setPhoto(fileIn.files[0]);
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileIn.click()}};
+['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
+drop.addEventListener('drop',e=>{e.preventDefault();setPhoto(e.dataTransfer.files[0])});
+
+zoomIn.oninput=e=>{zoom=+e.target.value;draw()};
+let drag=null;
+out.addEventListener('pointerdown',e=>{if(!photo)return;drag={x:e.clientX,y:e.clientY};out.setPointerCapture(e.pointerId);out.style.cursor='grabbing'});
+out.addEventListener('pointermove',e=>{if(!drag)return;const k=S/out.clientWidth;ox+=(e.clientX-drag.x)*k;oy+=(e.clientY-drag.y)*k;drag={x:e.clientX,y:e.clientY};draw()});
+out.addEventListener('pointerup',()=>{drag=null;out.style.cursor='grab'});
+document.getElementById('reset').onclick=()=>{ox=oy=0;zoom=1;zoomIn.value=1;draw()};
+cap.oninput=()=>{draw();thumbs()};
+
+document.getElementById('dl').onclick=()=>out.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`odtu-enformatik-30-${frame}-${mode}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png');
+
+draw();thumbs();
+Promise.all(['500','700','900'].map(w=>document.fonts.load(`${w} 40px "Red Hat Display"`,'ÜİŞ30'))).then(()=>{draw();thumbs()}).catch(()=>{});
+}
+</script>
+</body>
+</html>

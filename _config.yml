@@ -43,6 +43,11 @@ defaults:
       path: "magic-sort-case-study.html"
     values:
       sitemap: false
+  # Geçici önizleme (ODTÜ Enformatik 30. yıl çerçevesi): bağlantısız, noindex; kalıcı adres belli olunca silinecek.
+  - scope:
+      path: "onizleme"
+    values:
+      sitemap: false
 
 exclude:
   - tools

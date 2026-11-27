@@ -38,13 +38,14 @@ h2{font:700 18px "Red Hat Display",sans-serif;margin:0 0 10px}
 .seg button{min-height:44px;padding:0 16px;border:0;background:var(--card);color:var(--ink);font:500 15px "Red Hat Text";cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:700}
 label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
-input[type=text]{width:100%;font:16px "Red Hat Text";padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=text],select{width:100%;font:16px "Red Hat Text";padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#cap{margin-top:8px}
 input[type=range]{width:100%;accent-color:var(--acc)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .btn{min-height:48px;padding:0 22px;border:0;border-radius:12px;font:700 16px "Red Hat Display";cursor:pointer;background:var(--acc);color:#fff}
 .btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,input:focus-visible,.drop:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 16px 30px}
 @media(max-width:760px){main{grid-template-columns:1fr}}
 </style>
@@ -75,8 +76,9 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 16px 30px
       <h2>2. Çerçeve seçin</h2>
       <div class="seg" id="mode" role="group" aria-label="Biçim"><button data-m="kare" aria-pressed="true">Kare · gönderi</button><button data-m="hikaye" aria-pressed="false">Hikâye · yatay foto</button><button data-m="hikaye_dikey" aria-pressed="false">Hikâye · dikey foto</button></div>
       <div class="frames" id="frames"></div>
-      <label for="cap">Not (çerçevede görünür, isteğe bağlı)</label>
-      <input type="text" id="cap" value="30. yılımız kutlu olsun!" maxlength="36">
+      <label for="capsel">Not (çerçevede görünür, isteğe bağlı)</label>
+      <select id="capsel"><option value="">Tasarımın kendi yazısı (varsayılan)</option><option>30 years of Informatics - Successfully loaded.</option><option>Ctrl+S: Saving 30 years of memories</option><option>Level 30 unlocked 🎮</option><option>Error 404: Free time not found</option><option>My thesis is still compiling…</option><option>Powered by coffee since 1996 ☕</option><option>Est. 1996. Still running.</option><option>Data says: 30 years well spent</option><option>Trained on 30 years of data</option><option>Next checkpoint: 2036</option><option value="__own">✏️ Kendi notumu yazacağım</option></select>
+      <input type="text" id="cap" value="" maxlength="48" placeholder="…ya da kendi notunuzu yazın" aria-label="Kendi notunuz">
     </div>
     <div>
       <h2>3. İndirin</h2>
@@ -175,7 +177,7 @@ function render(c,size,key,withPhoto){
     const sc=Math.max(hw/photo.width,hh/photo.height)*zoom,w=photo.width*sc,h=photo.height*sc;
     c.drawImage(photo,hx+(hw-w)/2+ox,hy+(hh-h)/2+oy,w,h);
   }else{c.fillStyle='#d9d6d2';c.fillRect(hx,hy,hw,hh);c.fillStyle='#aaa59f';c.beginPath();c.arc(hx+hw/2,hy+hh*.4,hw*.14,0,7);c.fill();c.beginPath();c.ellipse(hx+hw/2,hy+hh*1.02,hw*.3,hh*.38,0,0,7);c.fill()}
-  c.restore();f.draw(c,cap.value);c.restore();
+  c.restore();f.draw(c,cap.value.trim()||(key in PNG?'':'30. yılımız kutlu olsun!'));c.restore();
 }
 const draw=()=>render(ctx,S,frame,true);
 
@@ -208,7 +210,10 @@ out.addEventListener('pointerdown',e=>{if(!photo)return;drag={x:e.clientX,y:e.cl
 out.addEventListener('pointermove',e=>{if(!drag)return;const k=S/out.clientWidth;ox+=(e.clientX-drag.x)*k;oy+=(e.clientY-drag.y)*k;drag={x:e.clientX,y:e.clientY};draw()});
 out.addEventListener('pointerup',()=>{drag=null;out.style.cursor='grab'});
 document.getElementById('reset').onclick=()=>{ox=oy=0;zoom=1;zoomIn.value=1;draw()};
-cap.oninput=()=>{draw();thumbs()};
+// Hazır mesaj seçilince kutuya yazılır; kutuya elle yazılınca liste "Kendi notum"a geçer.
+const capsel=document.getElementById('capsel');
+capsel.onchange=()=>{if(capsel.value==='__own'){cap.value='';cap.focus()}else cap.value=capsel.value;draw();thumbs()};
+cap.oninput=()=>{const v=cap.value.trim(),hit=[...capsel.options].find(o=>o.value!=='__own'&&o.value===v);capsel.value=hit?hit.value:'__own';draw();thumbs()};
 
 document.getElementById('dl').onclick=()=>out.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`odtu-enformatik-30-${frame}-${mode}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png');
 
